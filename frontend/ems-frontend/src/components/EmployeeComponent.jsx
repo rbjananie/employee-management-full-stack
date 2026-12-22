@@ -1,5 +1,5 @@
-import { createEmployee } from '../services/EmployeeService';
-import { useState } from 'react'
+import { createEmployee, getEmployeeById, updateEmployee } from '../services/EmployeeService';
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -15,15 +15,33 @@ const EmployeeComponent = () => {
 
     const navigate = useNavigate();
 
-    const saveEmployee = (e) => {
+    useEffect(() => {
+        if (id) {
+            // Fetch the employee details by ID and populate the form fields for editing
+            getEmployeeById(id)
+                .then((response) => {
+                    const employee = response.data;
+                    setFirstName(employee.firstName);
+                    setLastName(employee.lastName);
+                    setEmail(employee.email);
+                })
+                .catch((error) => {
+                    console.error('Error fetching employee:', error);
+                });
+        }
+    }, [id]);
+
+    const saveOrUpdateEmployee = (e) => {
         e.preventDefault();
       if (isSaving) return;
       setSaveError('');
       setIsSaving(true);
 
-      createEmployee({ firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() })
+      const employeeData = { firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() };
+      const request = id ? updateEmployee(id, employeeData) : createEmployee(employeeData);
+      request
             .then((response) => {
-                console.log('Employee created successfully:', response.data);
+                console.log('Employee saved successfully:', response.data);
                 // Optionally, you can redirect to the employee list page or clear the form fields
                 navigate('/employees');
             })
@@ -63,7 +81,7 @@ const EmployeeComponent = () => {
           </div>
         </div>
 
-        <form className="employee-form" onSubmit={saveEmployee}>
+        <form className="employee-form" onSubmit={saveOrUpdateEmployee}>
           {saveError && <div className="alert alert-danger" role="alert">{saveError}</div>}
           <div className="employee-form-grid">
             <div className="employee-field">

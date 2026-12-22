@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { listEmployees } from '../services/EmployeeService';
+import { deleteEmployee, listEmployees } from '../services/EmployeeService';
 import { useNavigate } from 'react-router-dom';
 
 const ListEmployeeComponent = () => {
@@ -11,6 +11,16 @@ const ListEmployeeComponent = () => {
 
     const updateEmployee = (id) => {
         navigate(`/edit-employee/${id}`);
+    };
+
+    const removeEmployee = (id) => {
+        deleteEmployee(id)
+            .then((response) => {
+                setEmployees(employees.filter(employee => employee.id !== id));
+            })
+            .catch((error) => {
+                console.error('Error deleting employee:', error);
+            });
     };
 
     const [employees, setEmployees] = useState([]);
@@ -77,7 +87,7 @@ const ListEmployeeComponent = () => {
                                     className="btn btn-outline-danger btn-sm d-inline-flex align-items-center justify-content-center"
                                     aria-label={`Delete employee ${employee.id}`}
                                     title="Delete employee"
-                                    onClick={() => console.log('Delete employee:', employee.id)}
+                                    onClick={() => removeEmployee(employee.id)}
                                 >
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                                         <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" />
