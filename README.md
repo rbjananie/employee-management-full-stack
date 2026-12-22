@@ -1,6 +1,7 @@
 # Employee Management Full-Stack App
 
 A basic employee management application that supports the core CRUD operations: create, view, update, and delete employee records.
+Tutored by Java Guides
 
 ## Project structure
 
