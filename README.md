@@ -1,22 +1,34 @@
-Employee Management System - Full Stack project
+# Employee Management Full-Stack App
 
-BACKEND TOOLS -
-Spring boot
-Spring Data JPA
-PostGreSQL DB
-Maven
-Postman Client
-IntelliJ Idea Community Edition IDE
+A basic employee management application that supports the core CRUD operations: create, view, update, and delete employee records.
 
-FRONTEND TOOLS -
-Front end (UI)
-React JS
-Vite Js
-Bootstrap CSS
-JS, NPM
-Axios
-Visual Studio Code IDE
+## Project structure
 
+This project has two independent parts:
 
-The backend and front end follow the client server architecture. 
-Hence they are independent of each other and communicate through REST APIs'
+- **Frontend** — a React web application that provides the user interface.
+- **Backend** — a Spring Boot application that exposes REST APIs and manages employee data.
+
+The frontend and backend communicate through REST APIs.
+
+## Tech stack
+
+### Frontend
+
+- React
+- Vite
+- JavaScript
+- Bootstrap and CSS for styling
+- Axios for HTTP requests
+- React Router for navigation
+
+The frontend styling with Bootstrap and CSS was created with assistance from GitHub Copilot, a general-purpose coding agent.
+
+### Backend
+
+- Java 17
+- Spring Boot
+- Spring Web MVC for REST APIs
+- Spring Data JPA for persistence
+- PostgreSQL
+- Maven
